@@ -46,7 +46,10 @@ Citus and DocumentDB among them. `X-3.6` tags got a single final release and are
   `max_worker_processes`), and list any logical decoding output plugin it ships in `trusted_plugins`
   (`image/initdb/z_conf.sh`): since the August 2026 minor releases, PostgreSQL refuses other plugins, even for
   superusers.
-- Docker isn't available on the maintainer's Windows machine: image builds and tests run in GitHub Actions.
+- Before pushing image changes, build and test them locally (`just build <pg>`, `just test <pg>`) on the oldest
+  and newest PostgreSQL majors in `PG_MAJORS` (`docker-bake.hcl`) plus any major the change singles out, and push only once they pass; CI runs the full matrix. The
+  maintainer's machine has Docker Desktop, but it may not be running: if `docker version` can't reach the server,
+  ask the maintainer to start it.
 - Python is 3.13+, fully typed, with Sphinx field-list docstrings (`:param:`, `:return:`, `:raise:`); prek runs ruff
   (`ALL`), ty and pydoclint. Every suppression comment carries a reason.
 - Shell scripts use bash with `set -Eeuo pipefail`; shellcheck and shfmt must pass.
