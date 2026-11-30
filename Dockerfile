@@ -226,9 +226,9 @@ ARG PG_GRAPHQL_VERSION=1.6.3
 # renovate: datasource=github-releases depName=supabase/pg_jsonschema extractVersion=^v(?<version>.+)$
 ARG PG_JSONSCHEMA_VERSION=0.3.4
 # renovate: datasource=github-releases depName=timescale/timescaledb-toolkit extractVersion=^(?<version>\d+\.\d+\.\d+)
-ARG TIMESCALEDB_TOOLKIT_VERSION=1.28.0
+ARG TIMESCALEDB_TOOLKIT_VERSION=1.29.0
 # renovate: datasource=github-releases depName=pksunkara/pgx_ulid extractVersion=^v(?<version>.+)$
-ARG PGX_ULID_VERSION=0.2.3
+ARG PGX_ULID_VERSION=0.3.0
 # renovate: datasource=github-releases depName=kaspermarstal/plprql extractVersion=^v(?<version>.+)$
 ARG PLPRQL_VERSION=18.0.2
 # renovate: datasource=github-releases depName=rustprooflabs/pgdd
@@ -246,9 +246,9 @@ RUN fetch-vendor
 
 FROM build-base AS vendor-extended
 # renovate: datasource=github-releases depName=paradedb/paradedb extractVersion=^v(?<version>.+)$
-ARG PG_SEARCH_VERSION=0.27.0
+ARG PG_SEARCH_VERSION=0.27.1
 # renovate: datasource=github-releases depName=duckdb/pg_duckdb extractVersion=^v(?<version>.+)$
-ARG PG_DUCKDB_VERSION=1.2.1
+ARG PG_DUCKDB_VERSION=1.2.2
 # renovate: datasource=github-releases depName=supabase/wrappers extractVersion=^v(?<version>.+)$
 ARG WRAPPERS_VERSION=0.6.4
 COPY build/vendor-lib.sh /usr/local/lib/postgis-with-extensions/
@@ -259,7 +259,7 @@ RUN fetch-vendor-extended
 FROM build-base AS rust-base
 # pgrx extensions, which no one publishes builds of for Debian. libclang serves pgrx's bindgen.
 # renovate: datasource=github-releases depName=rust-lang/rust
-ARG RUST_VERSION=1.100.0
+ARG RUST_VERSION=1.100.1
 ENV RUSTUP_HOME=/usr/local/rustup \
     CARGO_HOME=/usr/local/cargo \
     PATH=/usr/local/cargo/bin:$PATH
