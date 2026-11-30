@@ -168,6 +168,21 @@
       "allowedVersions": "/^12\\./"
     },
     {
+      // The lines kept for PostgreSQL majors that newer releases dropped (see build/fetch-vendor.sh).
+      "matchDepNames": [
+        "pksunkara/pgx_ulid"
+      ],
+      "matchCurrentValue": "/^0\\.2\\./",
+      "allowedVersions": "/^0\\.2\\./"
+    },
+    {
+      "matchDepNames": [
+        "timescale/timescaledb-toolkit"
+      ],
+      "matchCurrentValue": "/^1\\.27\\./",
+      "allowedVersions": "/^1\\.27\\./"
+    },
+    {
       // A new major (e.g. of TimescaleDB) can require users to update their databases: review it.
       "matchUpdateTypes": [
         "major"

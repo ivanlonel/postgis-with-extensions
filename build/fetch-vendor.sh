@@ -6,8 +6,9 @@
 set -Eeuo pipefail
 
 : "${VCHORD_VERSION:?}" "${PGVECTORSCALE_VERSION:?}"
-: "${PG_GRAPHQL_VERSION:?}" "${PG_JSONSCHEMA_VERSION:?}" "${TIMESCALEDB_TOOLKIT_VERSION:?}"
-: "${PGX_ULID_VERSION:?}" "${PLPRQL_VERSION:?}" "${PGDD_VERSION:?}"
+: "${PG_GRAPHQL_VERSION:?}" "${PG_JSONSCHEMA_VERSION:?}"
+: "${TIMESCALEDB_TOOLKIT_VERSION:?}" "${TIMESCALEDB_TOOLKIT_PG15_VERSION:?}"
+: "${PGX_ULID_VERSION:?}" "${PGX_ULID_PG14_VERSION:?}" "${PLPRQL_VERSION:?}" "${PGDD_VERSION:?}"
 : "${POSTGRES_PROTOBUF_VERSION:?}" "${PG_IDKIT_VERSION:?}"
 
 # shellcheck source=vendor-lib.sh
@@ -30,18 +31,18 @@ unzip -q -j "$workdir/pgvectorscale.zip" \
 	"pgvectorscale-postgresql-${PG_MAJOR}_${PGVECTORSCALE_VERSION}-Linux_amd64.deb" -d "$workdir"
 mv "$workdir/pgvectorscale-postgresql-${PG_MAJOR}_${PGVECTORSCALE_VERSION}-Linux_amd64.deb" /debs/pgvectorscale.deb
 
-# TimescaleDB Toolkit supports PostgreSQL 15 and later; 1.27.0 is its last release with PG 15 binaries.
+# TimescaleDB Toolkit supports PostgreSQL 15 and later; 1.27 is its last line with PG 15 binaries.
 if ((PG_MAJOR >= 15)); then
 	if ((PG_MAJOR == 15)); then
-		TIMESCALEDB_TOOLKIT_VERSION=1.27.0
+		TIMESCALEDB_TOOLKIT_VERSION="$TIMESCALEDB_TOOLKIT_PG15_VERSION"
 	fi
 	fetch /debs/timescaledb-toolkit.deb \
 		"https://packagecloud.io/timescale/timescaledb/debian/pool/${VERSION_CODENAME}/main/t/timescaledb-toolkit/timescaledb-toolkit-postgresql-${PG_MAJOR}_${TIMESCALEDB_TOOLKIT_VERSION}~debian${VERSION_ID}_amd64.deb"
 fi
 
-# pgx_ulid 0.3.0 dropped PostgreSQL 14; 0.2.3 is its last release with PG 14 binaries.
+# pgx_ulid 0.3.0 dropped PostgreSQL 14; 0.2 is its last line with PG 14 binaries.
 if ((PG_MAJOR == 14)); then
-	PGX_ULID_VERSION=0.2.3
+	PGX_ULID_VERSION="$PGX_ULID_PG14_VERSION"
 fi
 # pgx_ulid's package installs outside PostgreSQL's directories (its extension is named "ulid").
 extract_deb pgx_ulid \
