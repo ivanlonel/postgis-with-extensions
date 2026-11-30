@@ -249,6 +249,7 @@ class Server:
         Create a scratch database from template0, with pgTAP installed, then drop it.
 
         :yield: The database name.
+        :raise DockerError: If the database can't be dropped, naming the sessions still in it.
         """
         name = f"t_{uuid.uuid4().hex[:12]}"
         self.query(f'CREATE DATABASE "{name}" TEMPLATE template0')
@@ -256,7 +257,21 @@ class Server:
             self.query("CREATE EXTENSION pgtap", database=name)
             yield name
         finally:
-            self.query(f'DROP DATABASE "{name}" WITH (FORCE)')
+            try:
+                self.query(f'DROP DATABASE "{name}" WITH (FORCE)')
+            except DockerError as error:
+                # Name what kept the database in use: FORCE only waits 5 seconds for it to leave.
+                columns = (
+                    "pid, backend_type, application_name, state, wait_event_type, wait_event,"
+                    " now() - state_change, left(query, 100)"
+                )
+                where = f"datname = '{name}'"
+                sessions = self.query(f"SELECT {columns} FROM pg_stat_activity WHERE {where}")  # noqa: S608 -- name is ours: t_ and hex digits
+                msg = (
+                    f"{error}\nStill connected"
+                    f" (pid|type|application|state|wait type|wait|idle for|query): {sessions}"
+                )
+                raise DockerError(msg) from error
 
     def logs(self) -> str:
         """
