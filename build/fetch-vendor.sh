@@ -39,6 +39,10 @@ if ((PG_MAJOR >= 15)); then
 		"https://packagecloud.io/timescale/timescaledb/debian/pool/${VERSION_CODENAME}/main/t/timescaledb-toolkit/timescaledb-toolkit-postgresql-${PG_MAJOR}_${TIMESCALEDB_TOOLKIT_VERSION}~debian${VERSION_ID}_amd64.deb"
 fi
 
+# pgx_ulid 0.3.0 dropped PostgreSQL 14; 0.2.3 is its last release with PG 14 binaries.
+if ((PG_MAJOR == 14)); then
+	PGX_ULID_VERSION=0.2.3
+fi
 # pgx_ulid's package installs outside PostgreSQL's directories (its extension is named "ulid").
 extract_deb pgx_ulid \
 	"https://github.com/pksunkara/pgx_ulid/releases/download/v${PGX_ULID_VERSION}/pgx_ulid-v${PGX_ULID_VERSION}-pg${PG_MAJOR}-amd64-linux-gnu.deb"
