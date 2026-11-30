@@ -227,8 +227,14 @@ ARG PG_GRAPHQL_VERSION=1.6.3
 ARG PG_JSONSCHEMA_VERSION=0.3.4
 # renovate: datasource=github-releases depName=timescale/timescaledb-toolkit extractVersion=^(?<version>\d+\.\d+\.\d+)
 ARG TIMESCALEDB_TOOLKIT_VERSION=1.29.0
+# PostgreSQL 15's line (Renovate keeps it on 1.27).
+# renovate: datasource=github-releases depName=timescale/timescaledb-toolkit extractVersion=^(?<version>\d+\.\d+\.\d+)
+ARG TIMESCALEDB_TOOLKIT_PG15_VERSION=1.27.0
 # renovate: datasource=github-releases depName=pksunkara/pgx_ulid extractVersion=^v(?<version>.+)$
 ARG PGX_ULID_VERSION=0.3.0
+# PostgreSQL 14's line (Renovate keeps it on 0.2).
+# renovate: datasource=github-releases depName=pksunkara/pgx_ulid extractVersion=^v(?<version>.+)$
+ARG PGX_ULID_PG14_VERSION=0.2.3
 # renovate: datasource=github-releases depName=kaspermarstal/plprql extractVersion=^v(?<version>.+)$
 ARG PLPRQL_VERSION=18.0.2
 # renovate: datasource=github-releases depName=rustprooflabs/pgdd
