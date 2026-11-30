@@ -47,7 +47,7 @@ SELECT on_peer('SELECT pgactive.pgactive_wait_for_node_ready()::text');
 INSERT INTO items VALUES (2, 'node1');
 SELECT on_peer($$INSERT INTO items VALUES (3, 'node2') RETURNING 'inserted'$$);
 
-SELECT plan(3);
+SELECT plan(5);
 SELECT is(
     on_peer('SELECT origin FROM items WHERE id = 1'),
     'before the group',
@@ -63,6 +63,33 @@ SELECT ok(wait_until('SELECT EXISTS (SELECT FROM items WHERE id = 3)'), 'and bac
 SELECT pgactive.pgactive_detach_nodes(ARRAY['node2']);
 SELECT on_peer('SELECT pgactive.pgactive_remove(true)::text');
 SELECT pgactive.pgactive_remove(TRUE);
+-- A per-db worker unregisters itself once signalled by pgactive_remove(). Killed before that, by
+-- the drop, the supervisor restarts it every 5 seconds for a database that no longer exists.
+-- (get_workers_info() lists the workers of every database.)
+CREATE FUNCTION perdb_worker_registered(database name) RETURNS boolean LANGUAGE sql AS $$
+    SELECT EXISTS (
+        SELECT FROM pgactive.pgactive_get_workers_info()
+        WHERE worker_type = 'per-db' AND NOT unregistered
+            AND dboid = (SELECT oid FROM pg_database WHERE datname = database)
+    )
+$$;
+SELECT ok(
+    wait_until('SELECT NOT perdb_worker_registered(current_database())'),
+    'pgactive_remove stops the per-db worker'
+);
+-- The detached node's worker can ignore that signal. Restarted, it finds its node gone and
+-- unregisters (5 seconds later, when the supervisor restarts it).
+SELECT pg_terminate_backend(pid) FROM pgactive.pgactive_get_workers_info()
+WHERE
+    worker_type = 'per-db' AND NOT unregistered AND pid <> 0
+    AND dboid = (
+        SELECT oid FROM pg_database
+        WHERE datname = 'pwe_pgactive_peer'
+    );
+SELECT ok(
+    wait_until($$SELECT NOT perdb_worker_registered('pwe_pgactive_peer')$$),
+    'a per-db worker restarted after pgactive_remove unregisters'
+);
 SELECT pg_terminate_backend(active_pid) FROM pg_replication_slots
 WHERE database IN (current_database(), 'pwe_pgactive_peer') AND active_pid IS NOT NULL;
 SELECT wait_until(

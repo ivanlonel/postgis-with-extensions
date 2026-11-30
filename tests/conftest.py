@@ -99,8 +99,10 @@ def start_sql_server(image: Image, *, role: str, preload: str | None = None) -> 
 
     pg_partman's background worker runs as the superuser. Its default role, partman_maintainer,
     doesn't exist on these servers, and a worker that fails to launch maintenance as that role can
-    give up before a script gets to change the setting. Extended images also get a fake embeddings
-    service, which pg_vectorize is pointed at.
+    give up before a script gets to change the setting. pglogical_ticker's worker exits with code 1
+    even when terminated, so unless its restart time is -1 (never), the worker a script launches
+    restarts forever once the script's database is dropped. Extended images also get a fake
+    embeddings service, which pg_vectorize is pointed at.
 
     :param image: The image to run.
     :param role: Short name for what the server is for.
@@ -119,6 +121,8 @@ def start_sql_server(image: Image, *, role: str, preload: str | None = None) -> 
             "postgres",
             "-c",
             "pg_partman_bgw.role=postgres",
+            "-c",
+            "pglogical_ticker.restart_time=-1",
             *(EMBEDDINGS_OPTIONS if image.extended else ()),
         ],
     )
