@@ -17,7 +17,7 @@ dependencies = []
 [dependency-groups]
 dev = [
   "prek~=0.5.12",
-  "ty~=0.0.112",
+  "ty~=1.2.0",
 ]
 test = [
   "pytest~=9.2",
