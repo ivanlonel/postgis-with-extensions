@@ -57,7 +57,7 @@ COPY --chmod=0755 build/build-pgxs.sh /usr/local/bin/build-pgxs
 FROM build-base AS timescaledb
 # docker-bake.hcl pins older releases for majors the current line no longer supports.
 # renovate: datasource=github-releases depName=timescale/timescaledb
-ARG TIMESCALEDB_VERSION=2.32.1
+ARG TIMESCALEDB_VERSION=2.32.2
 WORKDIR /src/timescaledb
 RUN curl --fail --silent --show-error --location --retry 3 --output /tmp/timescaledb.tar.gz \
         "https://github.com/timescale/timescaledb/archive/refs/tags/${TIMESCALEDB_VERSION}.tar.gz" \
@@ -101,9 +101,9 @@ FROM build-base AS citus
 # Only in the extended images. Each Citus line supports three PostgreSQL majors and still gets fixes: 14 for PostgreSQL 16 to 18,
 # 13 for 15 to 17 and 12.1 for 14 to 16 (Renovate keeps the older lines on their major).
 # renovate: datasource=github-releases depName=citusdata/citus extractVersion=^v(?<version>.+)$
-ARG CITUS_VERSION=14.3.0
+ARG CITUS_VERSION=14.4.1
 # renovate: datasource=github-releases depName=citusdata/citus extractVersion=^v(?<version>.+)$
-ARG CITUS_13_VERSION=13.5.0
+ARG CITUS_13_VERSION=13.6.0
 # renovate: datasource=github-releases depName=citusdata/citus extractVersion=^v(?<version>.+)$
 ARG CITUS_12_VERSION=12.1.14
 # Citus defines its own have_createdb_privilege() for PostgreSQL before 16, which exported it.
@@ -226,12 +226,12 @@ ARG PG_GRAPHQL_VERSION=1.6.3
 # renovate: datasource=github-releases depName=supabase/pg_jsonschema extractVersion=^v(?<version>.+)$
 ARG PG_JSONSCHEMA_VERSION=0.3.4
 # renovate: datasource=github-releases depName=timescale/timescaledb-toolkit extractVersion=^(?<version>\d+\.\d+\.\d+)
-ARG TIMESCALEDB_TOOLKIT_VERSION=1.29.0
+ARG TIMESCALEDB_TOOLKIT_VERSION=1.30.0
 # PostgreSQL 15's line (Renovate keeps it on 1.27).
 # renovate: datasource=github-releases depName=timescale/timescaledb-toolkit extractVersion=^(?<version>\d+\.\d+\.\d+)
 ARG TIMESCALEDB_TOOLKIT_PG15_VERSION=1.27.0
 # renovate: datasource=github-releases depName=pksunkara/pgx_ulid extractVersion=^v(?<version>.+)$
-ARG PGX_ULID_VERSION=0.3.0
+ARG PGX_ULID_VERSION=0.3.1
 # PostgreSQL 14's line (Renovate keeps it on 0.2).
 # renovate: datasource=github-releases depName=pksunkara/pgx_ulid extractVersion=^v(?<version>.+)$
 ARG PGX_ULID_PG14_VERSION=0.2.3
@@ -281,7 +281,7 @@ COPY --chmod=0755 build/build-pgrx.sh /usr/local/bin/build-pgrx
 
 FROM rust-base AS pg-parquet
 # renovate: datasource=github-releases depName=CrunchyData/pg_parquet extractVersion=^v(?<version>.+)$
-ARG PG_PARQUET_VERSION=0.6.0
+ARG PG_PARQUET_VERSION=0.6.2
 RUN build-pgrx "https://github.com/CrunchyData/pg_parquet/archive/refs/tags/v${PG_PARQUET_VERSION}.tar.gz"
 
 
