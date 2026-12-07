@@ -55,14 +55,14 @@ jobs:
       - name: Run prek
         uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
         with:
-          prek-version: "v0.5.12"
+          prek-version: "v0.6.0"
           extra-args: --all-files --verbose
 
       # The commit-time gitleaks hook scans staged changes, and nothing is staged here.
       - name: Scan the commits for secrets
         uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
         with:
-          prek-version: "v0.5.12"
+          prek-version: "v0.6.0"
           extra-args: --all-files --verbose --hook-stage manual gitleaks-history
 
       - name: Run the static tests

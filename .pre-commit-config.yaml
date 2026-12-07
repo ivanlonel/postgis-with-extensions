@@ -49,7 +49,7 @@ repos:
         alias: ec
 
   - repo: https://github.com/crate-ci/typos
-    rev: v1.52.2
+    rev: v1.53.0
     hooks:
       - id: typos
         # Report only: --write-changes "corrects" domain words such as MobilityDB's dateset.
@@ -80,12 +80,12 @@ repos:
       - id: text-unicode-replacement-char
 
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.10
+    rev: 0.13.13
     hooks:
       - id: uv-lock
 
   - repo: https://github.com/tox-dev/pyproject-fmt
-    rev: v2.31.2
+    rev: v2.31.4
     hooks:
       - id: pyproject-fmt
 
@@ -151,7 +151,7 @@ repos:
         files: ^(extensions\.toml|docker-bake\.hcl|image/preload-libraries\.txt|tests/baseline/.*|scripts/manifest\.py|tests/test_manifest\.py)$
 
   - repo: https://github.com/sqlfluff/sqlfluff
-    rev: 4.5.0
+    rev: 4.6.0
     hooks:
       # Configured in pyproject.toml. The PoWA setup is a psql script (\c meta-commands) that
       # the image and its users run by path, so it stays as upstream wrote it. The pg_duckdb tests
@@ -169,7 +169,7 @@ repos:
           - mdformat-gfm==1.0.0
 
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 45.15.3
+    rev: 45.16.0
     hooks:
       - id: renovate-config-validator
         args:
@@ -181,7 +181,7 @@ repos:
       - id: actionlint
         language: golang
         additional_dependencies:
-          - github.com/wasilibs/go-shellcheck/cmd/shellcheck@v0.11.1
+          - github.com/wasilibs/go-shellcheck/cmd/shellcheck@v0.12.0
 
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
     rev: v1.33.1
