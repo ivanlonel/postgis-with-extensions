@@ -6,10 +6,10 @@ CREATE EXTENSION pg_search CASCADE;  -- requires vector
 
 CREATE TABLE items (id integer PRIMARY KEY, description text NOT NULL);
 INSERT INTO items VALUES
-(1, 'Ergonomic metal keyboard'),
-(2, 'Plastic keyboard'),
-(3, 'Sleek running shoes'),
-(4, 'Metal water bottle');
+    (1, 'Ergonomic metal keyboard'),
+    (2, 'Plastic keyboard'),
+    (3, 'Sleek running shoes'),
+    (4, 'Metal water bottle');
 CREATE INDEX items_bm25_idx ON items USING bm25 (id, description) WITH (key_field = 'id');
 
 SELECT plan(4);

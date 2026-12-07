@@ -4,7 +4,7 @@
 CREATE EXTENSION ora_migrator CASCADE;  -- requires db_migrator and oracle_fdw
 
 CREATE SERVER oracle FOREIGN DATA WRAPPER oracle_fdw OPTIONS (dbserver '//127.0.0.1:1521/FREEPDB1');
-CREATE USER MAPPING FOR current_user SERVER oracle OPTIONS (user 'scott', password 'tiger');
+CREATE USER MAPPING FOR CURRENT_USER SERVER oracle OPTIONS (user 'scott', password 'tiger');
 
 SELECT plan(2);
 SELECT is(

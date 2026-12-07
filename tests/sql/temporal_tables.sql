@@ -14,9 +14,9 @@ BEFORE INSERT OR UPDATE OR DELETE ON employees
 FOR EACH ROW EXECUTE PROCEDURE versioning('sys_period', 'employees_history', TRUE);
 
 INSERT INTO employees (name, department, salary) VALUES
-('Bernard Marx', 'Hatchery and Conditioning Centre', 10000),
-('Lenina Crowne', 'Hatchery and Conditioning Centre', 7000),
-('Helmholtz Watson', 'College of Emotional Engineering', 18500);
+    ('Bernard Marx', 'Hatchery and Conditioning Centre', 10000),
+    ('Lenina Crowne', 'Hatchery and Conditioning Centre', 7000),
+    ('Helmholtz Watson', 'College of Emotional Engineering', 18500);
 
 SELECT pg_sleep(0.1);
 

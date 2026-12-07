@@ -4,10 +4,10 @@ CREATE EXTENSION rdkit;
 
 CREATE TABLE molecules (id integer PRIMARY KEY, m mol NOT NULL);
 INSERT INTO molecules VALUES
-(1, 'c1ccccc1O'),  -- phenol
-(2, 'CCO'),        -- ethanol
-(3, 'c1ccccc1N'),  -- aniline
-(4, 'CC(=O)O');    -- acetic acid
+    (1, 'c1ccccc1O'),  -- phenol
+    (2, 'CCO'),        -- ethanol
+    (3, 'c1ccccc1N'),  -- aniline
+    (4, 'CC(=O)O');    -- acetic acid
 CREATE INDEX molecules_m_idx ON molecules USING gist (m);
 ANALYZE molecules;
 SELECT set_config('enable_seqscan', 'off', FALSE);

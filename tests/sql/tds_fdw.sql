@@ -5,7 +5,7 @@ CREATE EXTENSION tds_fdw;
 CREATE SERVER mssql_svr
 FOREIGN DATA WRAPPER tds_fdw
 OPTIONS (servername '127.0.0.1', port '1433', database 'tds_fdw_test', tds_version '7.1');
-CREATE USER MAPPING FOR current_user SERVER mssql_svr OPTIONS (username 'sa', password 'secret');
+CREATE USER MAPPING FOR CURRENT_USER SERVER mssql_svr OPTIONS (username 'sa', password 'secret');
 
 CREATE FOREIGN TABLE mssql_table (
     id integer,

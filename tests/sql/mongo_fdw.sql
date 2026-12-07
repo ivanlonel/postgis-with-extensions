@@ -6,7 +6,7 @@ CREATE SERVER mongo_server
 FOREIGN DATA WRAPPER mongo_fdw
 OPTIONS (address '127.0.0.1', port '27017');
 
-CREATE USER MAPPING FOR current_user SERVER mongo_server;
+CREATE USER MAPPING FOR CURRENT_USER SERVER mongo_server;
 
 CREATE FOREIGN TABLE warehouse (
     _id name,
