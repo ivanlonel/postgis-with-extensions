@@ -5,7 +5,7 @@ CREATE EXTENSION mysql_fdw;
 CREATE SERVER mysql_server
 FOREIGN DATA WRAPPER mysql_fdw
 OPTIONS (host '127.0.0.1', port '3306');
-CREATE USER MAPPING FOR current_user SERVER mysql_server OPTIONS (username 'app', password 'secret');
+CREATE USER MAPPING FOR CURRENT_USER SERVER mysql_server OPTIONS (username 'app', password 'secret');
 
 CREATE FOREIGN TABLE mysql_table (
     id integer,

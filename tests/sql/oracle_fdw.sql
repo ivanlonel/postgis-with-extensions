@@ -5,7 +5,7 @@ CREATE EXTENSION oracle_fdw;
 CREATE SERVER oradb
 FOREIGN DATA WRAPPER oracle_fdw
 OPTIONS (dbserver '//127.0.0.1:1521/ORADB');
-CREATE USER MAPPING FOR current_user SERVER oradb OPTIONS (user 'orauser', password 'secret');
+CREATE USER MAPPING FOR CURRENT_USER SERVER oradb OPTIONS (user 'orauser', password 'secret');
 
 CREATE FOREIGN TABLE oratab (
     id integer OPTIONS (key 'true') NOT NULL,

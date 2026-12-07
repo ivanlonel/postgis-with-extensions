@@ -4,10 +4,10 @@ CREATE EXTENSION pgroonga;
 
 CREATE TABLE memos (id integer PRIMARY KEY, content text NOT NULL);
 INSERT INTO memos VALUES
-(1, 'PostgreSQL is a relational database management system.'),
-(2, 'Groonga is a fast full text search engine that supports all languages.'),
-(3, 'PGroonga is a PostgreSQL extension that uses Groonga as index.'),
-(4, 'ポスグレはリレーショナル・データベース管理システムです。');
+    (1, 'PostgreSQL is a relational database management system.'),
+    (2, 'Groonga is a fast full text search engine that supports all languages.'),
+    (3, 'PGroonga is a PostgreSQL extension that uses Groonga as index.'),
+    (4, 'ポスグレはリレーショナル・データベース管理システムです。');
 CREATE INDEX memos_content_idx ON memos USING pgroonga (content);
 SELECT set_config('enable_seqscan', 'off', FALSE);
 

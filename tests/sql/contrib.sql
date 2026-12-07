@@ -91,7 +91,7 @@ BEGIN
     );
 END
 $$;
-CREATE USER MAPPING FOR current_user SERVER loopback;
+CREATE USER MAPPING FOR CURRENT_USER SERVER loopback;
 CREATE FOREIGN TABLE remote_items (id integer, name text) SERVER loopback OPTIONS (table_name 'items');
 COPY (SELECT
     id,

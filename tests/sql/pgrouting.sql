@@ -4,10 +4,10 @@ CREATE EXTENSION pgrouting CASCADE;  -- requires postgis
 -- A square 1-2-3-4 with a costly diagonal 1-4; 2->3 is one-way.
 CREATE TABLE edges (id bigint PRIMARY KEY, source bigint, target bigint, cost float, reverse_cost float);
 INSERT INTO edges VALUES
-(1, 1, 2, 1, 1),
-(2, 2, 3, 1, -1),
-(3, 3, 4, 1, 1),
-(4, 1, 4, 5, 5);
+    (1, 1, 2, 1, 1),
+    (2, 2, 3, 1, -1),
+    (3, 3, 4, 1, 1),
+    (4, 1, 4, 5, 5);
 
 SELECT plan(6);
 SELECT is(

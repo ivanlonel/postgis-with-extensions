@@ -3,9 +3,9 @@ CREATE EXTENSION timestamp9;
 
 CREATE TABLE events (at timestamp9 PRIMARY KEY);
 INSERT INTO events VALUES
-('2019-09-19 08:30:05.123456789 +0200'),
-('2019-09-19 08:30:05.123456788 +0200'),
-('2019-09-19 08:30:05.123456790 +0200');
+    ('2019-09-19 08:30:05.123456789 +0200'),
+    ('2019-09-19 08:30:05.123456788 +0200'),
+    ('2019-09-19 08:30:05.123456790 +0200');
 
 SELECT plan(4);
 SELECT is((1::bigint::timestamp9)::bigint, 1::bigint, 'nanosecond timestamps round-trip');

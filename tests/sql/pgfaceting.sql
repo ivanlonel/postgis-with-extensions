@@ -18,106 +18,106 @@ CREATE TABLE documents (
 );
 
 INSERT INTO documents (id, created, finished, category_id, tags, type, size, title) VALUES
-(
-    1,
-    '2010-01-01 00:00:42+02',
-    '2010-01-01 09:45:29+02',
-    8,
-    '{blue,burlywood,antiquewhite,olive}',
-    'application/pdf',
-    71205,
-    'Interracial marriage Science Research'
-),
-(
-    2,
-    '2010-01-01 00:00:37+02',
-    '2010-01-01 03:55:08+02',
-    12,
-    '{lightcoral,bisque,blue,"aqua blue","red purple",aqua}',
-    'text/html',
-    682069,
-    'Odour and trials'
-),
-(
-    3,
-    '2010-01-01 00:00:33+02',
-    '2010-01-02 18:29:15+02',
-    9,
-    '{"mustard brown","very light pink"}',
-    'application/pdf',
-    143708,
-    'Technical scale'
-),
-(
-    4,
-    '2010-01-01 00:00:35+02',
-    '2010-01-02 01:12:08+02',
-    24,
-    '{orange,green,blue}',
-    'text/html',
-    280663,
-    'Database of Denmark'
-),
-(
-    5,
-    '2010-01-01 00:01:06+02',
-    '2010-01-01 23:18:56+02',
-    24,
-    '{orange,chocolate}',
-    'image/jpeg',
-    111770,
-    'Passage to now resumed'
-),
-(
-    6,
-    '2010-01-01 00:01:05+02',
-    '2010-01-01 10:25:29+02',
-    8,
-    '{blue,aquamarine}',
-    'application/pdf',
-    110809,
-    'East. Mesopotamia'
-),
-(
-    7,
-    '2010-01-01 00:00:57+02',
-    '2010-01-02 00:41:01+02',
-    NULL,
-    '{}',
-    'application/pdf',
-    230803,
-    'Bahía de It has also conquered'
-),
-(
-    8,
-    '2010-01-01 00:01:11+02',
-    '2010-01-01 14:22:11+02',
-    24,
-    '{blue,burlywood,"dirt brown",orange}',
-    'image/jpeg',
-    1304196,
-    '15-fold'
-),
-(
-    9,
-    '2010-01-01 00:01:47+02',
-    '2010-01-01 09:59:57+02',
-    9,
-    '{green,blue,orange}',
-    'application/pdf',
-    142410,
-    'Popular Western localized function model'
-),
-(
-    10,
-    '2010-01-01 00:01:31+02',
-    '2010-01-01 05:49:47+02',
-    24,
-    '{green,lavender,blue,orange,red,darkslateblue}',
-    'text/html',
-    199703,
-    'Rapidly expanding Large Interior Form'
-);
+    (
+        1,
+        '2010-01-01 00:00:42+02',
+        '2010-01-01 09:45:29+02',
+        8,
+        '{blue,burlywood,antiquewhite,olive}',
+        'application/pdf',
+        71205,
+        'Interracial marriage Science Research'
+    ),
+    (
+        2,
+        '2010-01-01 00:00:37+02',
+        '2010-01-01 03:55:08+02',
+        12,
+        '{lightcoral,bisque,blue,"aqua blue","red purple",aqua}',
+        'text/html',
+        682069,
+        'Odour and trials'
+    ),
+    (
+        3,
+        '2010-01-01 00:00:33+02',
+        '2010-01-02 18:29:15+02',
+        9,
+        '{"mustard brown","very light pink"}',
+        'application/pdf',
+        143708,
+        'Technical scale'
+    ),
+    (
+        4,
+        '2010-01-01 00:00:35+02',
+        '2010-01-02 01:12:08+02',
+        24,
+        '{orange,green,blue}',
+        'text/html',
+        280663,
+        'Database of Denmark'
+    ),
+    (
+        5,
+        '2010-01-01 00:01:06+02',
+        '2010-01-01 23:18:56+02',
+        24,
+        '{orange,chocolate}',
+        'image/jpeg',
+        111770,
+        'Passage to now resumed'
+    ),
+    (
+        6,
+        '2010-01-01 00:01:05+02',
+        '2010-01-01 10:25:29+02',
+        8,
+        '{blue,aquamarine}',
+        'application/pdf',
+        110809,
+        'East. Mesopotamia'
+    ),
+    (
+        7,
+        '2010-01-01 00:00:57+02',
+        '2010-01-02 00:41:01+02',
+        NULL,
+        '{}',
+        'application/pdf',
+        230803,
+        'Bahía de It has also conquered'
+    ),
+    (
+        8,
+        '2010-01-01 00:01:11+02',
+        '2010-01-01 14:22:11+02',
+        24,
+        '{blue,burlywood,"dirt brown",orange}',
+        'image/jpeg',
+        1304196,
+        '15-fold'
+    ),
+    (
+        9,
+        '2010-01-01 00:01:47+02',
+        '2010-01-01 09:59:57+02',
+        9,
+        '{green,blue,orange}',
+        'application/pdf',
+        142410,
+        'Popular Western localized function model'
+    ),
+    (
+        10,
+        '2010-01-01 00:01:31+02',
+        '2010-01-01 05:49:47+02',
+        24,
+        '{green,lavender,blue,orange,red,darkslateblue}',
+        'text/html',
+        199703,
+        'Rapidly expanding Large Interior Form'
+    );
 
 SELECT faceting.add_faceting_to_table(
     'documents',
@@ -133,7 +133,7 @@ SELECT faceting.add_faceting_to_table(
 
 -- Changes are recorded as deltas, which maintenance merges into the facet index.
 INSERT INTO documents (id, created, finished, category_id, tags, type, size, title) VALUES
-(11, '2010-01-01 00:02:00+02', NULL, 24, '{blue}', 'text/csv', 1234, 'Late arrival');
+    (11, '2010-01-01 00:02:00+02', NULL, 24, '{blue}', 'text/csv', 1234, 'Late arrival');
 CALL faceting.run_maintenance();
 
 SELECT plan(3);

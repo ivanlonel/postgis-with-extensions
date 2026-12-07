@@ -12,9 +12,9 @@ CREATE TABLE apostles (
 );
 
 INSERT INTO apostles (name, geom, joined, height, born) VALUES
-('Peter', 'SRID=4326;POINT(30.31 59.93)', 1, 1.6, '1912-01-10'),
-('Andrew', 'SRID=4326;POINT(-2.8 56.34)', 2, 1.8, '1911-02-11'),
-('James', 'SRID=4326;POINT(-79.23 42.1)', 3, 1.72, '1910-03-12');
+    ('Peter', 'SRID=4326;POINT(30.31 59.93)', 1, 1.6, '1912-01-10'),
+    ('Andrew', 'SRID=4326;POINT(-2.8 56.34)', 2, 1.8, '1911-02-11'),
+    ('James', 'SRID=4326;POINT(-79.23 42.1)', 3, 1.72, '1910-03-12');
 
 -- Read the table back through OGR's PostgreSQL driver.
 DO $$

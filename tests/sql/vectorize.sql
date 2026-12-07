@@ -15,9 +15,9 @@ CREATE TABLE pwe_products (
     last_updated_at timestamptz NOT NULL DEFAULT now()
 );
 INSERT INTO pwe_products (product_id, product_name, description) VALUES
-(1, 'Pencil', 'Utensil used for writing on paper'),
-(2, 'Laptop stand', 'Elevated platform for laptops'),
-(3, 'Phone charger', 'Cable that charges mobile phones');
+    (1, 'Pencil', 'Utensil used for writing on paper'),
+    (2, 'Laptop stand', 'Elevated platform for laptops'),
+    (3, 'Phone charger', 'Cable that charges mobile phones');
 SELECT vectorize.table(
     job_name => 'pwe_products',
     relation => 'pwe_products',
@@ -46,7 +46,7 @@ SELECT results_eq(
     'searches rank the closest row first'
 );
 INSERT INTO pwe_products (product_id, product_name, description) VALUES
-(4, 'Desk lamp', 'Light for reading at a desk');
+    (4, 'Desk lamp', 'Light for reading at a desk');
 SELECT ok(
     wait_until('SELECT count(*) = 4 FROM vectorize._embeddings_pwe_products', '120 seconds'),
     'new rows get embedded too'

@@ -5,9 +5,9 @@ CREATE EXTENSION pg_textsearch;
 
 CREATE TABLE documents (id serial PRIMARY KEY, content text);
 INSERT INTO documents (content) VALUES
-('PostgreSQL is a powerful, open source object-relational database system'),
-('PostGIS adds support for geographic objects to PostgreSQL'),
-('Cats sleep most of the day');
+    ('PostgreSQL is a powerful, open source object-relational database system'),
+    ('PostGIS adds support for geographic objects to PostgreSQL'),
+    ('Cats sleep most of the day');
 INSERT INTO documents (content)
 SELECT 'Filler document number ' || i FROM generate_series(1, 2000) AS i;
 
