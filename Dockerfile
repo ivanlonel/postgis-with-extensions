@@ -57,7 +57,7 @@ COPY --chmod=0755 build/build-pgxs.sh /usr/local/bin/build-pgxs
 FROM build-base AS timescaledb
 # docker-bake.hcl pins older releases for majors the current line no longer supports.
 # renovate: datasource=github-releases depName=timescale/timescaledb
-ARG TIMESCALEDB_VERSION=2.32.2
+ARG TIMESCALEDB_VERSION=2.32.3
 WORKDIR /src/timescaledb
 RUN curl --fail --silent --show-error --location --retry 3 --output /tmp/timescaledb.tar.gz \
         "https://github.com/timescale/timescaledb/archive/refs/tags/${TIMESCALEDB_VERSION}.tar.gz" \
@@ -252,7 +252,7 @@ RUN fetch-vendor
 
 FROM build-base AS vendor-extended
 # renovate: datasource=github-releases depName=paradedb/paradedb extractVersion=^v(?<version>.+)$
-ARG PG_SEARCH_VERSION=0.27.1
+ARG PG_SEARCH_VERSION=0.28.0
 # renovate: datasource=github-releases depName=duckdb/pg_duckdb extractVersion=^v(?<version>.+)$
 ARG PG_DUCKDB_VERSION=1.2.2
 # renovate: datasource=github-releases depName=supabase/wrappers extractVersion=^v(?<version>.+)$
@@ -298,7 +298,7 @@ RUN SQLX_OFFLINE=true build-pgrx --subdir=extension \
 FROM build-base AS pgroonga
 # Built against Debian's Groonga, whose library apt-packages-extended.txt installs.
 # renovate: datasource=github-releases depName=pgroonga/pgroonga
-ARG PGROONGA_VERSION=4.1.0
+ARG PGROONGA_VERSION=4.1.1
 WORKDIR /src/pgroonga
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
