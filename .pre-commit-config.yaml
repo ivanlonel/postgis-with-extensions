@@ -80,7 +80,7 @@ repos:
       - id: text-unicode-replacement-char
 
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.13
+    rev: 0.13.15
     hooks:
       - id: uv-lock
 
@@ -101,7 +101,7 @@ repos:
         args: []
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.7
     hooks:
       - id: ruff-check
         args:
@@ -169,7 +169,7 @@ repos:
           - mdformat-gfm==1.0.0
 
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 45.16.0
+    rev: 45.30.10
     hooks:
       - id: renovate-config-validator
         args:
@@ -194,7 +194,7 @@ repos:
       - id: check-compose-spec
 
   - repo: https://github.com/AleksaC/hadolint-py
-    rev: v2.15.1
+    rev: v2.16.1
     hooks:
       - id: hadolint
 
