@@ -337,6 +337,10 @@ COPY --link --from=previous \
     /usr/lib/postgresql/${PG_MAJOR}/lib/timescaledb-*.so \
     /usr/lib/postgresql/${PG_MAJOR}/lib/timescaledb_toolkit-*.so \
     /usr/lib/postgresql/${PG_MAJOR}/lib/
+# pgRouting's functions point to their minor version's libpgrouting-X.Y.so until ALTER EXTENSION pgrouting
+# UPDATE: keep the previous image's too, but not over this image's own, which a patch release changes.
+RUN --mount=type=bind,from=previous,source=/usr/lib/postgresql,target=/previous \
+    cp --update=none /previous/"${PG_MAJOR}"/lib/libpgrouting-*.so "/usr/lib/postgresql/${PG_MAJOR}/lib/"
 COPY --link --from=timescaledb /out/ /
 COPY --link --from=pgxn /out/ /
 COPY --link --from=datasketches /out/ /
