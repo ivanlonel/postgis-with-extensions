@@ -98,6 +98,18 @@ New clusters also get `wal_level = logical`, 10 WAL senders and replication slot
 
 ## Upgrading
 
+### Citus 15 in the `17-3.7-full` and `18-3.7-full` images
+
+These images moved from Citus 14 to 15. In each database that uses Citus, distributed and columnar tables (and any
+`DROP TABLE`) fail with "loaded Citus library version differs from installed extension version" until you update it:
+
+```sql
+ALTER EXTENSION citus UPDATE;
+ALTER EXTENSION citus_columnar UPDATE; -- only where it's installed
+```
+
+In a multi-node cluster, move every node to the new image and run this on each of them.
+
 ### Citus and DocumentDB moved to the `-full` images
 
 The first `3.7` releases, from November 10, 2026, also had Citus and DocumentDB in the regular tags. They're now only in
@@ -301,7 +313,7 @@ The extensions shipped with PostgreSQL itself (contrib) are available as well.
 
 | Extension | PostgreSQL | Preload | Notes |
 | -- | -- | -- | -- |
-| [Citus](https://github.com/citusdata/citus) | all | `citus` | Opt-in; loaded before every other library, as Citus requires. PostgreSQL 14 gets Citus 12.1 and 15 gets 13 |
+| [Citus](https://github.com/citusdata/citus) | all | `citus` | Opt-in; loaded before every other library, as Citus requires. PostgreSQL 14 gets Citus 12.1, 15 gets 13 and 16 gets 14 |
 | [DocumentDB](https://github.com/documentdb/documentdb) | 15+ | `pg_documentdb` | Opt-in. SQL API only (no MongoDB wire-protocol gateway); `documentdb_distributed` also needs Citus preloaded |
 | [pg_duckdb](https://github.com/duckdb/pg_duckdb) | all | `pg_duckdb` | Opt-in. DuckDB downloads extensions (httpfs, iceberg...) on first use unless `duckdb.autoinstall_known_extensions` is off |
 | [pg_parquet](https://github.com/CrunchyData/pg_parquet) | all | `pg_parquet` | Opt-in. Preloaded with pg_duckdb, it handles `COPY ... (format 'parquet')` |

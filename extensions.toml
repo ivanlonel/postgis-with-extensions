@@ -32,7 +32,7 @@ name = "Citus"
 url = "https://github.com/citusdata/citus"
 provides = ["citus", "citus_columnar"]
 preload = "citus"
-note = "Opt-in; loaded before every other library, as Citus requires. PostgreSQL 14 gets Citus 12.1 and 15 gets 13"
+note = "Opt-in; loaded before every other library, as Citus requires. PostgreSQL 14 gets Citus 12.1, 15 gets 13 and 16 gets 14"
 extended = true
 
 [[extension]]
