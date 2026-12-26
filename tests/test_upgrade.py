@@ -216,3 +216,49 @@ def test_variable_adds_to_the_existing_list(upgrade: Upgrade, image: Image) -> N
         assert server.preloaded() == [*dict.fromkeys(upgrade.preloaded), "pg_stat_monitor"]
     finally:
         server.remove()
+
+
+def test_citus_updates(image: Image, pytestconfig: pytest.Config) -> None:
+    """
+    Tables the previous image's Citus created work again once its extensions are updated.
+
+    Citus refuses to use them while its library and its extension differ in major version, so the
+    image must ship the scripts leading from the previous image's version to its own.
+
+    :param image: The image under test.
+    :param pytestconfig: The pytest configuration.
+    """
+    if not image.extended:
+        pytest.skip("only the extended images ship Citus")
+    reference = _old_image_reference(image, pytestconfig)
+    docker("pull", reference)
+    env = {"SHARED_PRELOAD_LIBRARIES": "citus"}
+    with scratch_volume() as volume:
+        old = start_server(Image.inspect(reference), role="old-citus", volume=volume, env=env)
+        try:
+            if "citus" not in old.preloaded():
+                pytest.skip("the previous image doesn't ship Citus")
+            process = old.psql(
+                stdin="""
+                CREATE EXTENSION citus;
+                CREATE EXTENSION IF NOT EXISTS citus_columnar;
+                CREATE TABLE events (id bigint PRIMARY KEY);
+                SELECT create_distributed_table('events', 'id', shard_count => 4);
+                INSERT INTO events SELECT generate_series(1, 1000);
+                CREATE TABLE facts (id bigint) USING columnar;
+                INSERT INTO facts SELECT generate_series(1, 100);
+                """
+            )
+            assert process.returncode == 0, process.stderr
+            old.stop()
+        finally:
+            old.remove()
+        new = start_server(image, role="new-citus", volume=volume, env=env)
+        try:
+            new.query("ALTER EXTENSION citus UPDATE")
+            new.query("ALTER EXTENSION citus_columnar UPDATE")
+            new.query("INSERT INTO events VALUES (1001)")
+            assert new.scalar("SELECT count(*) FROM events") == "1001"
+            assert new.scalar("SELECT count(*) FROM facts") == "100"
+        finally:
+            new.remove()

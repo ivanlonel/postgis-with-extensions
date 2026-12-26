@@ -98,20 +98,25 @@ RUN build-github /tmp/github-packages.txt
 
 
 FROM build-base AS citus
-# Only in the extended images. Each Citus line supports three PostgreSQL majors and still gets fixes: 14 for PostgreSQL 16 to 18,
-# 13 for 15 to 17 and 12.1 for 14 to 16 (Renovate keeps the older lines on their major).
+# Only in the extended images. Each Citus line supports three PostgreSQL majors and still gets fixes: 15 for PostgreSQL 17 to 19,
+# 14 for 16 to 18, 13 for 15 to 17 and 12.1 for 14 to 16 (Renovate keeps the older lines on their major).
 # renovate: datasource=github-releases depName=citusdata/citus extractVersion=^v(?<version>.+)$
-ARG CITUS_VERSION=14.4.1
+ARG CITUS_VERSION=15.0.0
+# renovate: datasource=github-releases depName=citusdata/citus extractVersion=^v(?<version>.+)$
+ARG CITUS_14_VERSION=14.4.1
 # renovate: datasource=github-releases depName=citusdata/citus extractVersion=^v(?<version>.+)$
 ARG CITUS_13_VERSION=13.6.0
 # renovate: datasource=github-releases depName=citusdata/citus extractVersion=^v(?<version>.+)$
 ARG CITUS_12_VERSION=12.1.14
 # Citus defines its own have_createdb_privilege() for PostgreSQL before 16, which exported it.
 # PostgreSQL 15.20 exports it too: when the server headers declare it, Citus's copy is renamed.
+# install-all adds the downgrade scripts, which updates need too: 15.0 is only reached from 14.0, so
+# databases on a later 14.x step back to it first.
 WORKDIR /src/citus
 RUN case "$PG_MAJOR" in \
         14) version="$CITUS_12_VERSION" ;; \
         15) version="$CITUS_13_VERSION" ;; \
+        16) version="$CITUS_14_VERSION" ;; \
         *) version="$CITUS_VERSION" ;; \
     esac \
     && curl --fail --silent --show-error --location --retry 3 --output /tmp/citus.tar.gz \
@@ -123,7 +128,7 @@ RUN case "$PG_MAJOR" in \
     fi \
     && ./configure \
     && make -j "$(nproc)" \
-    && make install DESTDIR=/out
+    && make install-all DESTDIR=/out
 
 
 FROM build-base AS pgactive

@@ -157,6 +157,13 @@
       "matchDepNames": [
         "citusdata/citus"
       ],
+      "matchCurrentValue": "/^14\\./",
+      "allowedVersions": "/^14\\./"
+    },
+    {
+      "matchDepNames": [
+        "citusdata/citus"
+      ],
       "matchCurrentValue": "/^13\\./",
       "allowedVersions": "/^13\\./"
     },
