@@ -147,7 +147,7 @@ FROM build-base AS pgsodium
 # pgsodium needs a newer libsodium than trixie's 1.0.18: it links a pinned build statically, keeping
 # its symbols to itself (Supabase Vault, loaded in the same servers, uses trixie's).
 # renovate: datasource=github-releases depName=jedisct1/libsodium extractVersion=^(?<version>.+)-RELEASE$
-ARG LIBSODIUM_VERSION=1.0.22
+ARG LIBSODIUM_VERSION=1.0.23
 # renovate: datasource=custom.pgxn depName=pgsodium
 ARG PGSODIUM_VERSION=3.1.11
 WORKDIR /src/libsodium
@@ -257,9 +257,9 @@ RUN fetch-vendor
 
 FROM build-base AS vendor-extended
 # renovate: datasource=github-releases depName=paradedb/paradedb extractVersion=^v(?<version>.+)$
-ARG PG_SEARCH_VERSION=0.28.0
+ARG PG_SEARCH_VERSION=0.28.4
 # renovate: datasource=github-releases depName=duckdb/pg_duckdb extractVersion=^v(?<version>.+)$
-ARG PG_DUCKDB_VERSION=1.2.2
+ARG PG_DUCKDB_VERSION=1.2.3
 # renovate: datasource=github-releases depName=supabase/wrappers extractVersion=^v(?<version>.+)$
 ARG WRAPPERS_VERSION=0.6.4
 COPY build/vendor-lib.sh /usr/local/lib/postgis-with-extensions/
@@ -270,7 +270,7 @@ RUN fetch-vendor-extended
 FROM build-base AS rust-base
 # pgrx extensions, which no one publishes builds of for Debian. libclang serves pgrx's bindgen.
 # renovate: datasource=github-releases depName=rust-lang/rust
-ARG RUST_VERSION=1.100.1
+ARG RUST_VERSION=1.101.0
 ENV RUSTUP_HOME=/usr/local/rustup \
     CARGO_HOME=/usr/local/cargo \
     PATH=/usr/local/cargo/bin:$PATH
